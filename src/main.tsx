@@ -63,7 +63,7 @@ function App(){const init=useMemo(initialState,[]);const [tab,setTab]=useState(i
  {tab==='timeline'&&<Timeline/>}
  {tab==='anatomy'&&<Suspense fallback={<div className="page-wrap">특집 불러오는 중…</div>}><AnatomyPage matches={db.matches} videos={db.videos} sourceUrl={sourceUrl} openMatch={m=>go('matches',undefined,undefined,m.key)} openSeason={year=>go('matches',undefined,year)}/></Suspense>}
  
- </main><details id="data-notes" className="data-notes"><summary><Info size={14}/> 기록 기준 · 출처 <ChevronDown size={14}/></summary><Methods/></details><footer><div className="footer-brand">THE SE YOUNG ARCHIVE<small>© 2026 <a href="https://raspos.github.io/databrew/">databrew</a>. All rights reserved.</small></div></footer>
+ </main><details id="data-notes" className="data-notes"><summary><Info size={14}/> 기록 기준 · 출처 <ChevronDown size={14}/></summary><Methods/></details><footer><div className="footer-brand">THE SE YOUNG ARCHIVE<small>© 2026 <a href="https://databrew.co.kr/">databrew</a>. All rights reserved.</small></div></footer>
  <input ref={inputRef} type="file" accept=".csv,text/csv" style={{display:'none'}} aria-label="여자단식 CSV 가져오기" onChange={e=>{void importFile(e.target.files?.[0]);e.target.value='';}}/>{toast&&<div className="toast" role="status"><Check size={18}/>{toast}<button className="icon-btn" onClick={()=>setToast('')} aria-label="알림 닫기"><X size={16}/></button></div>}</>;
 }
 function Matchroom({matches,imported,audit,summaries,inputRef,error,openAnatomy,reset}:{matches:Match[];imported:boolean;audit:any;summaries:Record<string,Summary>;inputRef:React.RefObject<HTMLInputElement|null>;error:string;openAnatomy:()=>void;reset:()=>void}){

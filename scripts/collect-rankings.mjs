@@ -21,7 +21,7 @@ const checkpoints=JSON.parse(readFileSync('data/ranking-checkpoints.json','utf8'
 const observations=new Map();
 for(const m of JSON.parse(readFileSync('data/research-matches.json','utf8')).filter(m=>m.p1==='an'||m.p2==='an')){const rank=m.p1==='an'?m.winner_rank:m.loser_rank;if(!Number.isInteger(rank)||rank<1)continue;const key=m.date+'|'+rank;observations.set(key,{date:m.date,rank,kind:'match',source:'harvard',label:m.tournament+' · 경기 전',basis:'연구 원자료의 경기 전 BWF 순위 · 경기일을 표시하며 공식 발표일은 아님',sourceRow:m.source_row});}
 const points=[...snapshots.map(s=>({date:s.date,...s.an,kind:'snapshot',source:s.source,label:'수집표 확인',basis:'저장소 폴더의 수집일 기준 · 공식 발표일과 다를 수 있음',path:s.path})),...observations.values(),...checkpoints].sort((a,b)=>a.date.localeCompare(b.date)||a.kind.localeCompare(b.kind));
-const result={checked:'2026-10-29',repository,commit,snapshots,points,note:'실선은 15일 이내 연속 수집표, 점선은 30일 이내 경기 전 관측값을 잇는 안내선. 연말·이정표는 독립 점. 빈 구간의 주별 순위를 생성하지 않음.'};
+const result={checked:checkpoints.reduce((latest,p)=>p.date>latest?p.date:latest,'2026-10-29'),repository,commit,snapshots,points,note:'실선은 15일 이내 연속 수집표, 점선은 30일 이내 경기 전 관측값을 잇는 안내선. 연말·이정표는 독립 점. 빈 구간의 주별 순위를 생성하지 않음.'};
 writeFileSync('data/ranking-snapshots.json',JSON.stringify(result));
 mkdirSync('public/data',{recursive:true});writeFileSync('public/data/ranking-history.json',JSON.stringify(result));
 console.log(JSON.stringify({snapshots:snapshots.length,points:points.length,start:points[0].date,end:points.at(-1).date,repository,commit}));

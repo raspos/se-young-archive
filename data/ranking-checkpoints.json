@@ -191,9 +191,18 @@
     "date": "2026-11-10",
     "rank": 1,
     "points": 122287,
-    "kind": "latest",
+    "kind": "weekly",
     "source": "ioc-rank-20261110",
     "label": "BWF 주간 랭킹",
     "basis": "IOC가 인용한 2026년 11월 10일 BWF 랭킹"
+  },
+  {
+    "date": "2026-12-01",
+    "rank": 1,
+    "points": 122287,
+    "kind": "latest",
+    "source": "ioc-rank-20261201",
+    "label": "BWF 주간 랭킹",
+    "basis": "IOC가 인용한 2026년 12월 1일 BWF 랭킹"
   }
 ]

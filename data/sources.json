@@ -534,5 +534,13 @@
     "checked": "2026-11-16",
     "scope": "여자단식 순위·포인트",
     "status": "발표일 확인"
+  },
+  {
+    "id": "ioc-rank-20261201",
+    "title": "2026-12-01 BWF 여자단식 세계랭킹 · IOC",
+    "url": "https://www.olympics.com/ioc/news/badminton-bwf-singles-world-rankings-complete-list",
+    "checked": "2026-12-08",
+    "scope": "안세영 세계 1위 · 122,287점",
+    "status": "Badmintonic 12월 1일 순위표와 교차 확인"
   }
 ]

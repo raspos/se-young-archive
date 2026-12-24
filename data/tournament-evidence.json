@@ -144,5 +144,21 @@
       "SF",
       "F"
     ]
+  },
+  "TSINGTAO Badminton Asia Team Championships 2026": {
+    "source": "batc26-final",
+    "rounds": [
+      "GROUP 2",
+      "TEAM QF",
+      "TEAM F"
+    ]
+  },
+  "HSBC BWF World Tour Finals 2026": {
+    "source": "wtf26-3",
+    "rounds": [
+      "GROUP B 1",
+      "GROUP B 2",
+      "GROUP B 3"
+    ]
   }
 }

@@ -6,6 +6,11 @@ const read = path => readFileSync(path,'utf8');
 const a = JSON.parse(read('src/archive.json'));
 assert.equal(read('src/archive.json'),read('public/data/archive.json'));
 const sourceIds = new Set(a.sources.map(source=>source.id));
+assert.deepEqual(a.rankingHistory,JSON.parse(read('public/data/ranking-history.json')));
+const checkpoints=JSON.parse(read('data/ranking-checkpoints.json'));
+assert.ok(checkpoints.every(p=>a.rankingHistory.points.some(x=>x.source===p.source&&x.date===p.date&&x.kind===p.kind&&x.points===p.points&&x.rank===p.rank)));
+assert.equal(a.verified.length,JSON.parse(read('data/verified-matches.json')).length);
+assert.ok(a.verified.every(m=>m.date<=a.metadata.rechecked&&a.matches.some(r=>r.key===m.key&&r.status===m.status&&r.winner===m.winner&&r.score===m.score)));
 const seen = new Set();
 for (const m of a.matches) {
   const day = Date.parse(m.date+'T00:00:00Z');

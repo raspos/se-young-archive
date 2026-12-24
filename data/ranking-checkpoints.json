@@ -200,9 +200,27 @@
     "date": "2026-12-01",
     "rank": 1,
     "points": 122287,
-    "kind": "latest",
+    "kind": "weekly",
     "source": "ioc-rank-20261201",
     "label": "BWF 주간 랭킹",
     "basis": "IOC가 인용한 2026년 12월 1일 BWF 랭킹"
+  },
+  {
+    "date": "2026-12-15",
+    "rank": 1,
+    "points": 119287,
+    "kind": "weekly",
+    "source": "rank-20261215",
+    "label": "BWF 주간 랭킹",
+    "basis": "2026년 51주차 여자단식 세계랭킹"
+  },
+  {
+    "date": "2026-12-22",
+    "rank": 1,
+    "points": 119287,
+    "kind": "latest",
+    "source": "rank-20261222",
+    "label": "BWF 주간 랭킹",
+    "basis": "Badminton People 2026년 12월 22일자 여자단식 세계랭킹"
   }
 ]

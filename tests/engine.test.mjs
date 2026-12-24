@@ -29,3 +29,20 @@ test('verified historical world titles use dated evidence without inventing Olym
 test('ranking snapshot distinguishes verified zero from missing historical weeks',()=>{const d=JSON.parse(readFileSync(new URL('../public/data/archive.json',import.meta.url)));assert.equal(d.players.filter(p=>p.ranking.weeks!==null).length,9);assert.equal(d.players.filter(p=>p.ranking.highest!==null).length,13);assert.equal(d.players.find(p=>p.id==='an').ranking.weeks,73);assert.equal(d.players.find(p=>p.id==='tai').ranking.weeks,214);assert.equal(d.players.find(p=>p.id==='sindhu').ranking.weeks,0);assert.equal(d.players.find(p=>p.id==='zhang').ranking.weeks,null);assert.ok(d.players.every(p=>p.ranking.through==='2024-12-31'));});
 
 test('superseries peaks stay separate from modern scoring and require three qualified seasons',()=>{const d=JSON.parse(readFileSync(new URL('../public/data/archive.json',import.meta.url)));for(const id of ['li','wang']){assert.equal(d.summaries[id].peak,null);const p=d.summaries[id].peakSuperseries;assert.ok(p.start>=2007&&p.end<=2017);assert.equal(p.era,'superseries');assert.ok(p.n>=60);}assert.equal(d.summaries.zhang.peakSuperseries,null);assert.equal(d.summaries.xie.peakSuperseries,null);assert.equal(d.summaries.an.peakSuperseries,null);const rows=[];for(const year of [2012,2013,2014])for(let i=0;i<20;i++)rows.push(match({date:year+'-01-'+String(i+1).padStart(2,'0'),tournament:'Legacy '+i,round:'R32',tier:'World Superseries Premier'}));const n=normalizeMatches(rows);assert.equal(threeSeasonPeak(n.matches,'an','superseries').start,2012);assert.equal(threeSeasonPeak(n.matches.slice(1),'an','superseries'),null);assert.equal(threeSeasonPeak(n.matches,'an'),null);});
+
+test('2026 sourced season includes team singles, excludes walkovers and keeps group exits out of titles',()=>{
+ const db=JSON.parse(readFileSync(new URL('../public/data/archive.json',import.meta.url)));
+ const season=db.summaries.an.seasons.find(x=>x.year===2026);
+ const rows=db.matches.filter(m=>m.date.startsWith('2026-'));
+ assert.deepEqual([season.n,season.wins,season.losses,season.titles],[75,73,2,11]);
+ assert.equal(rows.filter(m=>m.status==='walkover').length,2);
+ assert.equal(season.streak,57);
+ assert.deepEqual(rows.filter(m=>m.date.startsWith('2026-02')).map(m=>m.round),['GROUP 2','TEAM QF','TEAM F']);
+ assert.deepEqual(rows.filter(m=>m.date.startsWith('2026-12')).map(m=>[m.date,m.winner,m.score]),[
+   ['2026-12-09',1,'21-17 21-12'],
+   ['2026-12-10',1,'16-21 21-19 21-3'],
+   ['2026-12-11',2,'11-21 15-21']
+ ]);
+ assert.equal(db.coveragePending.find(m=>m.season==='2026').referenceCompleted,season.n);
+ assert.ok(db.verified.some(m=>m.date==='2026-12-11'&&m.source==='wtf26-3'));
+});

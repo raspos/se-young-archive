@@ -18,7 +18,15 @@ const verified=JSON.parse(readFileSync('data/verified-matches.json','utf8'));
 const sources=JSON.parse(readFileSync('data/sources.json','utf8'));
 const videos=JSON.parse(readFileSync('data/videos.json','utf8'));
 mkdirSync('public/data',{recursive:true});
-const {matches:curated,audit:curatedAudit}=normalizeMatches(verified);
+// The achievement comparison cutoff is independent of reviewed match results.
+const evidenceDates=new Map(sources.map(s=>[s.id,s.checked]));
+const reviewedThrough=verified.reduce((latest,row)=>{
+  const checked=evidenceDates.get(row.source);
+  if(!checked||!Number.isFinite(Date.parse(checked))||checked<row.date||Date.parse(checked)>Date.now())throw Error('Invalid review date for '+row.source);
+  return checked>latest?checked:latest;
+},AS_OF);
+const {matches:curated,audit:curatedAudit}=normalizeMatches(verified,reviewedThrough);
+if(curatedAudit.excluded||curatedAudit.duplicates||curatedAudit.conflicts)throw Error('Check reviewed results before publishing');
 const retrieval=existsSync('.research/retrieval.json')?JSON.parse(readFileSync('.research/retrieval.json','utf8')):null;
 const dataAsOf=retrieval?.retrieved?new Date(new Date(retrieval.retrieved).getTime()+9*3600000).toISOString().slice(0,10):'2026-10-27';
 const originalCSV=existsSync('.research/ws.csv')?readFileSync('.research/ws.csv','utf8'):null;
@@ -33,7 +41,7 @@ const summaries=local?summariesFor(local.matches,players):{};
 const rankingHistory=JSON.parse(readFileSync('data/ranking-snapshots.json','utf8'));
 for(const p of players){const sum=summaries[p.id];sum.opposition=preMatchTop10(local.matches,p.id);for(const key of ['peak','peakSuperseries'])if(sum[key])sum[key].top10=preMatchTop10(local.matches,p.id,{start:sum[key].start+'-01-01',end:sum[key].end+'-12-31'});const values=researchRows.filter(m=>m.p1===p.id||m.p2===p.id).flatMap(m=>{const winner=m.p1===p.id;return [{value:winner?m.winner_elo:m.loser_elo,date:m.date},{value:winner?m.winner_next_elo:m.loser_next_elo,date:m.date}];}).filter(v=>Number.isFinite(v.value));sum.researchElo=values.sort((a,b)=>b.value-a.value)[0]??null;}
 const archive={players,sources,verified:curated,summaries,metadata:{checked:AS_OF,comparisonEnd:'2024-12-31',curatedAudit,bulkAudit:local?.audit??null,bulkCoverage:local?{start:local.matches[0]?.date,end:local.matches.at(-1)?.date}:null,rawRedistribution:false,summaryScope:'Harvard Dataverse v3·공개 CSV 통합 파생 집계. 통산·전체 국제경기 기록 아님. 자격예선·WO·불완전 점수 제외.'}};
-archive.metadata.rechecked=AS_OF;
+archive.metadata.rechecked=reviewedThrough;
 archive.historicalEvents=historicalEvents;
 archive.rankingMethod=rankings.note;
 archive.rankingHistory=rankingHistory;
@@ -43,7 +51,7 @@ archive.metadata.reconciliation=reconciliation.audit;
 // Only An's normalized factual results are included, never the upstream all-player CSV.
 const anRows=combined.filter(r=>[r.team1,r.team2].some(n=>playerId(n)==='an'));
 const anFacts=normalizeMatches(anRows,dataAsOf,true,true).matches;
-const archiveCutoff=AS_OF>dataAsOf?AS_OF:dataAsOf;
+const archiveCutoff=reviewedThrough>dataAsOf?reviewedThrough:dataAsOf;
 archive.matches=normalizeMatches([...anFacts,...verified],archiveCutoff,true,true).matches;
 if(summaries.an){summaries.an.record=record(archive.matches,'an');summaries.an.seasons=seasonRecords(archive.matches,'an');}
 archive.metadata.archiveCoverage={start:archive.matches[0]?.date,end:archive.matches.at(-1)?.date,count:archive.matches.length};

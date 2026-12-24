@@ -542,5 +542,77 @@
     "checked": "2026-12-08",
     "scope": "안세영 세계 1위 · 122,287점",
     "status": "Badmintonic 12월 1일 순위표와 교차 확인"
+  },
+  {
+    "id": "batc26-group",
+    "title": "아시아단체선수권 대만전 · 파이낸셜뉴스",
+    "url": "https://www.fnnews.com/news/202602051740108754",
+    "checked": "2026-12-24",
+    "scope": "2026-02-05 안세영 · CHIU Pin-Chian · 21-10 21-13",
+    "status": "상대·결과·게임별 점수 확인"
+  },
+  {
+    "id": "batc26-qf",
+    "title": "아시아단체선수권 말레이시아전 · 연합뉴스",
+    "url": "https://www.yna.co.kr/view/AKR20260206126451007",
+    "checked": "2026-12-24",
+    "scope": "2026-02-06 안세영 · Letshanaa KARUPATHEVAN · 21-11 21-11",
+    "status": "상대·결과·게임별 점수 확인"
+  },
+  {
+    "id": "batc26-final",
+    "title": "아시아단체선수권 중국전 · Badminton Asia",
+    "url": "https://badmintonasia.org/2026/02/09/korea-and-japan-jubilant-in-qingdao-with-batc-triumph/",
+    "checked": "2026-12-24",
+    "scope": "2026-02-08 안세영 · HAN Qian Xi · 21-7 21-14",
+    "status": "상대·결과·게임별 점수 확인"
+  },
+  {
+    "id": "wtf26-1",
+    "title": "월드투어 파이널스 여자단식 B조 1차전 · 연합뉴스",
+    "url": "https://www.yna.co.kr/view/AKR20261209099251007",
+    "checked": "2026-12-24",
+    "scope": "2026-12-09 안세영 · Ratchanok INTANON · 21-17 21-12",
+    "status": "상대·결과·게임별 점수 확인"
+  },
+  {
+    "id": "wtf26-2",
+    "title": "월드투어 파이널스 여자단식 B조 2차전 · 연합뉴스",
+    "url": "https://www.yna.co.kr/view/AKR20261210105851007",
+    "checked": "2026-12-24",
+    "scope": "2026-12-10 안세영 · Tomoka MIYAZAKI · 16-21 21-19 21-3",
+    "status": "상대·결과·게임별 점수 확인"
+  },
+  {
+    "id": "wtf26-3",
+    "title": "월드투어 파이널스 여자단식 B조 3차전 및 시즌 집계 · 연합뉴스",
+    "url": "https://www.yna.co.kr/view/AKR20261211091652007",
+    "checked": "2026-12-24",
+    "scope": "2026-12-11 안세영 · WANG Zhi Yi · 11-21 15-21 · 2026시즌 73승 2패",
+    "status": "상대·결과·게임별 점수 확인"
+  },
+  {
+    "id": "batc26-lineup",
+    "title": "아시아단체선수권 여자부 결승 및 준결승 출전 여부 · 스포츠동아",
+    "url": "https://sports.donga.com/sports/article/all/20260208/133319101/1",
+    "checked": "2026-12-24",
+    "scope": "한국 대표팀 준결승 안세영 휴식, 결승 제1단식 출전",
+    "status": "대진 확인"
+  },
+  {
+    "id": "rank-20261215",
+    "title": "2026-12-15 BWF 여자단식 세계랭킹 · 엑스포츠뉴스",
+    "url": "https://www.xportsnews.com/article/2229726",
+    "checked": "2026-12-24",
+    "scope": "안세영 세계 1위 · 119,287점",
+    "status": "Badmintonic 51주차 순위표와 교차 확인"
+  },
+  {
+    "id": "rank-20261222",
+    "title": "2026-12-22 BWF 여자단식 세계랭킹 · Badminton People",
+    "url": "https://www.badmintonpeople.com/world-rankings/",
+    "checked": "2026-12-24",
+    "scope": "안세영 세계 1위 · 119,287점",
+    "status": "12월 22일자 여자단식 표 확인"
   }
 ]

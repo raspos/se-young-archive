@@ -562,5 +562,77 @@
     "score": "21-9 18-21 21-11",
     "source": "asiad26-team-sf",
     "status": "completed"
+  },
+  {
+    "date": "2026-02-05",
+    "tournament": "TSINGTAO Badminton Asia Team Championships 2026",
+    "tier": "Team Event",
+    "round": "GROUP 2",
+    "team1": "AN Se Young",
+    "team2": "CHIU Pin-Chian",
+    "winner": 1,
+    "score": "21-10 21-13",
+    "source": "batc26-group",
+    "status": "completed"
+  },
+  {
+    "date": "2026-02-06",
+    "tournament": "TSINGTAO Badminton Asia Team Championships 2026",
+    "tier": "Team Event",
+    "round": "TEAM QF",
+    "team1": "AN Se Young",
+    "team2": "Letshanaa KARUPATHEVAN",
+    "winner": 1,
+    "score": "21-11 21-11",
+    "source": "batc26-qf",
+    "status": "completed"
+  },
+  {
+    "date": "2026-02-08",
+    "tournament": "TSINGTAO Badminton Asia Team Championships 2026",
+    "tier": "Team Event",
+    "round": "TEAM F",
+    "team1": "AN Se Young",
+    "team2": "HAN Qian Xi",
+    "winner": 1,
+    "score": "21-7 21-14",
+    "source": "batc26-final",
+    "status": "completed"
+  },
+  {
+    "date": "2026-12-09",
+    "tournament": "HSBC BWF World Tour Finals 2026",
+    "tier": "World Tour Finals",
+    "round": "GROUP B 1",
+    "team1": "AN Se Young",
+    "team2": "Ratchanok INTANON",
+    "winner": 1,
+    "score": "21-17 21-12",
+    "source": "wtf26-1",
+    "status": "completed"
+  },
+  {
+    "date": "2026-12-10",
+    "tournament": "HSBC BWF World Tour Finals 2026",
+    "tier": "World Tour Finals",
+    "round": "GROUP B 2",
+    "team1": "AN Se Young",
+    "team2": "Tomoka MIYAZAKI",
+    "winner": 1,
+    "score": "16-21 21-19 21-3",
+    "source": "wtf26-2",
+    "status": "completed"
+  },
+  {
+    "date": "2026-12-11",
+    "tournament": "HSBC BWF World Tour Finals 2026",
+    "tier": "World Tour Finals",
+    "round": "GROUP B 3",
+    "team1": "AN Se Young",
+    "team2": "WANG Zhi Yi",
+    "winner": 2,
+    "score": "11-21 15-21",
+    "source": "wtf26-3",
+    "status": "completed"
   }
 ]

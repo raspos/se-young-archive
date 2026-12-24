@@ -1545,5 +1545,65 @@
         "title": "An Se Young vs Kaloyana Nalbantova | Precision, patience and tactical play"
       }
     ]
+  },
+  {
+    "date": "2026-12-09",
+    "tournament": "HSBC BWF World Tour Finals 2026",
+    "round": "GROUP B 1",
+    "players": [
+      "an",
+      "Ratchanok INTANON"
+    ],
+    "checked": "2026-12-24",
+    "verification": "YouTube oEmbed에서 BWF TV 공식 채널(@BWF), 대회명, B조, 두 선수 대조",
+    "videos": [
+      {
+        "id": "X9FgumUMNwg",
+        "kind": "replay",
+        "label": "전체 경기",
+        "channel": "BWF TV",
+        "title": "HSBC BWF World Tour Finals 2026 | An Se Young (KOR) [2] vs Ratchanok Intanon (THA) [7] | Group B"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-10",
+    "tournament": "HSBC BWF World Tour Finals 2026",
+    "round": "GROUP B 2",
+    "players": [
+      "an",
+      "Tomoka MIYAZAKI"
+    ],
+    "checked": "2026-12-24",
+    "verification": "YouTube oEmbed에서 BWF TV 공식 채널(@BWF), 대회명, B조, 두 선수 대조",
+    "videos": [
+      {
+        "id": "n9irMto_kQs",
+        "kind": "replay",
+        "label": "전체 경기",
+        "channel": "BWF TV",
+        "title": "HSBC BWF World Tour Finals 2026 | An Se Young (KOR) [2] vs Tomoka Miyazaki (JPN) [5] | Group B"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
+    "tournament": "HSBC BWF World Tour Finals 2026",
+    "round": "GROUP B 3",
+    "players": [
+      "an",
+      "WANG Zhi Yi"
+    ],
+    "checked": "2026-12-24",
+    "verification": "YouTube oEmbed에서 BWF TV 공식 채널(@BWF), 대회명, B조, 두 선수 대조",
+    "videos": [
+      {
+        "id": "IXwMx2pLjHQ",
+        "kind": "replay",
+        "label": "전체 경기",
+        "channel": "BWF TV",
+        "title": "HSBC BWF World Tour Finals 2026 | An Se Young (KOR) [2] vs Wang Zhi Yi (CHN) [3] | Group B"
+      }
+    ]
   }
 ]

@@ -1,0 +1,194 @@
+/* Keep the photographic court and condensed figures. Typeset prose and controls
+   with the same local variable face as the other two exhibitions. */
+:root {
+  --court-text: MuseumText, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  --court-ease: cubic-bezier(.22, 1, .36, 1);
+  font-family: var(--court-text);
+}
+
+body { letter-spacing: -.018em; }
+main :is(h1, h2, h3, p), .data-notes p {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+main :is(h1, h2, h3) { text-wrap: balance; }
+main :is(h2, h3), .section-heading h2 { letter-spacing: -.045em; line-height: 1.34; }
+.section-heading h2 { font-weight: 690; }
+.page-heading h1 { letter-spacing: -.058em; font-weight: 740; }
+.eyebrow { font-family: "DM Sans", var(--court-text); }
+.compare-row strong, .heatmap td:not(:last-child) { font-family: var(--court-text); }
+main :is(table, .stat, .home-ranks, .rank-row, .timeline-year, .season-bars, .score, .compare-row) {
+  font-variant-numeric: tabular-nums;
+}
+.stat strong, .rival-card strong, .timeline-year {
+  font-family: "Barlow Condensed", var(--court-text);
+}
+main :is(button, select, input), header nav button { letter-spacing: -.022em; }
+.stat small, .section-heading .eyebrow { color: #a6bda9; }
+main summary:focus-visible, .data-notes summary:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
+/* Fit the portrait and both actions in the opening frame on short displays. */
+.hero-photo {
+  min-height: clamp(560px, calc(100svh - 96px), 860px);
+  padding-block: clamp(60px, 9svh, 106px);
+  align-items: center;
+}
+.hero-photo .eyebrow {
+  font-size: clamp(10px, .91vw, 13px);
+  color: #d2e2cd;
+  letter-spacing: .13em;
+  gap: 12px;
+  font-weight: 550;
+}
+.hero-photo .live-dot {
+  width: 1.9em;
+  height: 1px;
+  border-radius: 0;
+  box-shadow: none;
+}
+.hero-photo h1 {
+  margin: .34em 0 0;
+  font-size: clamp(52px, 6.6vw, 106px);
+  font-weight: 670;
+  letter-spacing: -.065em;
+  line-height: 1.14;
+  text-shadow: 0 2px 24px #03120d2b;
+}
+.hero-photo h1 em { font-weight: 790; }
+.hero-photo .question { font-size: 1.04em; margin-left: .055em; }
+.hero-photo .hero-cta { margin-top: clamp(26px, 3.15vw, 48px); gap: 8px 25px; }
+.hero-photo .hero-cta > .text-btn:last-child {
+  flex-basis: auto;
+  margin: 0;
+  color: #e0ecdd;
+  font-weight: 530;
+}
+.hero-photo .primary, .anatomy-entry .primary {
+  border-radius: 999px;
+  padding: 12px 22px;
+  min-height: 52px;
+  font-weight: 670;
+  box-shadow: none;
+}
+
+/* The two-player summary has only four columns. It can fit the phone without
+   inheriting the full match archive's horizontal scrolling width. */
+.home-compare .table-scroll table {
+  min-width: 0;
+  table-layout: fixed;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.home-compare :is(td, th):not(:first-child) { text-align: center; }
+.home-compare tbody tr:first-child th { color: var(--lime); }
+.home-compare label { color: #bad0bd; font-size: 15px; margin-bottom: 18px; }
+.home-compare label select { min-width: 0; max-width: 100%; }
+.presets button { border-radius: 7px; font-weight: 540; }
+.presets button[aria-pressed=true] { background: #cbff6810; border-color: #cbff6870; }
+.home-ranks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 32px;
+  padding: 0;
+  margin: 27px 0 12px;
+  list-style: decimal inside;
+}
+.home-ranks li {
+  border-block: 1px solid var(--line);
+  padding: 17px 0;
+  font-size: clamp(16px, 1.42vw, 23px);
+  letter-spacing: -.035em;
+  word-break: keep-all;
+}
+.home-ranks li::marker { color: var(--muted); }
+.home-ranks li:first-child::marker { color: var(--lime); }
+.home-ranks b { font-weight: 630; margin-inline: .32em .65em; }
+.anatomy-entry { gap: clamp(30px, 5vw, 92px); }
+.anatomy-entry img { max-height: 400px; aspect-ratio: 1.62; }
+.anatomy-entry h2 { font-size: clamp(29px, 3.2vw, 52px); margin-bottom: .42em; }
+.anatomy-entry p + p { color: #a6bda9; font-size: .91em; }
+.anatomy-entry .primary { margin-top: 24px; }
+
+@media (max-width: 850px) {
+  .hero-photo { min-height: clamp(535px, 73svh, 720px); }
+  .hero-photo .hero-copy { width: 82%; }
+  .hero-photo .hero-cta { display: flex; gap: 8px 18px; }
+  .hero-photo .hero-cta .primary { width: auto; flex: none; gap: 12px; }
+  .stat-strip .strip-title { grid-column: 1 / -1; }
+  .stat-strip .stat:nth-child(2) { padding-left: 0; border-left: 0; }
+  .stat-strip .stat { min-width: 0; }
+  .stat-strip .stat small { white-space: normal; overflow-wrap: anywhere; }
+  .home-ranks { grid-template-columns: 1fr; }
+  .home-ranks li + li { border-top: none; }
+  .home-ranks li { font-size: 17px; padding-block: 12px; }
+  .home-ranks b { display: inline-block; width: min(49vw, 205px); }
+}
+
+@media (max-width: 600px) {
+  .hero-photo {
+    min-height: clamp(630px, calc(100svh - 76px), 820px);
+    padding-block: clamp(35px, 5.6svh, 58px) clamp(300px, 50svh, 455px);
+    align-items: flex-start;
+  }
+  .hero-photo .hero-copy { width: 100%; }
+  .hero-photo .eyebrow { letter-spacing: .09em; gap: 8px; }
+  .hero-photo h1 { font-size: clamp(42px, 13.7vw, 68px); margin-top: .33em; }
+  .hero-photo .hero-cta { gap: 5px 14px; margin-top: 22px; }
+  .hero-photo .hero-cta .primary { min-height: 46px; font-size: 14px; gap: 9px; padding: 11px 16px; }
+  .hero-photo .hero-cta > .text-btn:last-child { font-size: 14px; }
+  .hero-photo .hero-portrait {
+    inset: auto 0 0;
+    width: 100%;
+    height: 62%;
+    object-position: 69% 45%;
+    mask-image: linear-gradient(transparent, #000 23%);
+  }
+  .hero-photo .hero-photo-shade {
+    background: linear-gradient(180deg, #071b16 0 29%, #071b1680 45%, transparent 65%, #071b16 100%);
+  }
+  .home-compare :is(td, th) { padding: 14px 5px; line-height: 1.45; }
+  .home-compare .table-scroll tr > :first-child { padding-left: 11px; width: 29%; }
+  .home-compare thead th { font-size: 13px; }
+  .home-compare tbody :is(td, th) { font-size: 15px; }
+  .anatomy-entry { grid-template-columns: 1fr; gap: 24px; }
+  .anatomy-entry .primary { margin-top: 17px; font-size: 15px; gap: 10px; }
+  .stat-strip .stat:nth-child(4) { padding-left: 0; border-left: 0; }
+  .stat-strip .stat strong { font-size: clamp(35px, 11vw, 55px); }
+}
+@media (max-width: 359px) {
+  .hero-photo .hero-cta { gap: 2px; flex-direction: column; align-items: start; }
+  .hero-photo .eyebrow { letter-spacing: .05em; }
+  .home-compare thead th { font-size: 12px; }
+  .home-compare :is(td, th) { padding-inline: 3px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo .hero-copy > * { animation-duration: .68s; animation-timing-function: var(--court-ease); }
+  .hero-photo .hero-copy > .hero-cta { animation-delay: .16s; }
+  .primary svg, .text-btn svg { transition: transform .32s var(--court-ease); }
+  .primary { transition: background-color .22s, transform .35s var(--court-ease); }
+  .home-compare tbody tr, .matches-table tbody tr { transition: background-color .18s; }
+  .anatomy-entry img { transition: filter .45s; }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-cta .primary:hover svg, .anatomy-entry .primary:hover svg { transform: translate(2px, -2px); }
+    .hero-cta .text-btn:hover svg, .section-heading .text-btn:hover svg { transform: translateX(3px); }
+    .hero-photo .hero-cta > .text-btn:last-child:hover { color: var(--lime); }
+    .home-compare tbody tr:hover, .matches-table tbody tr:hover { background: #cbff6809; }
+    .anatomy-entry:focus-within img, .anatomy-entry:hover img { filter: brightness(1.08); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .primary:hover, .primary:active, .outline:active { transform: none; }
+}
+
+@media (min-width:601px) and (max-width:850px) {
+  .stat-strip {grid-template-columns:repeat(4,minmax(0,1fr));column-gap:10px;padding-inline:4vw}
+  .stat-strip .stat {padding-left:1.7vw}
+  .stat-strip .stat strong {font-size:clamp(32px,5.5vw,46px);letter-spacing:-.035em}
+}
